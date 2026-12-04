@@ -49,7 +49,8 @@ passwd
 
 echo "autologin libvirt usershares" | xargs -n 1 sudo groupadd -rf
 # groupadd -rf autologin
-useradd -m -g wheel -aG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
+# useradd -m -g wheel -aG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
+useradd -m -aNG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
 
 passwd lexx
 
