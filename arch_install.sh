@@ -5,6 +5,8 @@
 pacman -Sy msedit fzf bat git
 
 lsblk
+# UUID
+# lsblk -f
 
 cfdisk /dev/nvme0n1
 
