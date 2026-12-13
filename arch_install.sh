@@ -139,8 +139,12 @@ exit
 
 # sudo sed -i '/^#IgnorePkg/c\IgnorePkg = xdg-user-dirs xdg-user-dirs-gtk' /etc/pacman.conf
 # sudo pacman -S xfce4 xfce4-goodies xfce4-dev-tools xfce4-docklike-plugin xfce4-panel-profiles network-manager-applet
-
-
+# sudo pacman -S thunar-shares-plugin
+# mkdir -p /var/lib/samba/usershares
+# chown root:usershares /var/lib/samba/usershares
+# chmod 1770 /var/lib/samba/usershares
+# systemctl enable smb nmb
+# systemctl enable smb nmb
 
 # GitHub ( https://tui.tools )
 # curl -fsSL https://pkgs.tui.tools/install.sh | sh
