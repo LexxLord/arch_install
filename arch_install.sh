@@ -30,6 +30,11 @@ genfstab -U /mnt >> /mnt/etc/fstab
 
 arch-chroot /mnt
 
+sed -i 's/^#Color/Color/' /etc/pacman.conf
+sed -i 's/^#*\(ParallelDownloads = \).*/\125/' /etc/pacman.conf
+sed -i '/^#*\[multilib\]/,/^#*Include/ s/^#//' /etc/pacman.conf
+pacman -Syu
+
 # mkdir -pm777 /GIT /DIST_NET /REPOS /DISK_MNT/{A..Z}
 install -dm777 /GIT /DIST_NET /REPOS /DISK_MNT/{A..Z}
 
@@ -38,7 +43,7 @@ hostnamectl set-hostname "SENTINEL"
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB --removable
 grub-mkconfig -o /boot/grub/grub.cfg
 
-pacman -Syu wget samba avahi smbnetfs openssh sshs ntp btop nano mc os-prober superfile networkmanager fastfetch bash-completion
+pacman -S wget samba avahi smbnetfs openssh sshs ntp btop nano mc os-prober superfile networkmanager fastfetch bash-completion
 
 systemctl enable NetworkManager sshd
 
@@ -131,7 +136,7 @@ exit
 # systemctl enable lightdm
 
 
-
+# sudo sed -i '/^#IgnorePkg/c\IgnorePkg = xdg-user-dirs xdg-user-dirs-gtk' /etc/pacman.conf
 # sudo pacman -S xfce4 xfce4-goodies xfce4-dev-tools xfce4-docklike-plugin xfce4-panel-profiles network-manager-applet
 
 
