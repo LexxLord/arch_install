@@ -52,10 +52,11 @@ EDITOR=msedit visudo
 
 passwd
 
-echo "autologin libvirt usershares" | xargs -n 1 sudo groupadd -rf
+echo "autologin libvirt usershares" | xargs -n 1 groupadd -rf
 # groupadd -rf autologin
 # useradd -m -g wheel -aG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
-useradd -m -aNG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
+# useradd -m -aNG wheel http libvirt autologin systemd-journal kvm usershares -s /bin/bash lexx
+useradd -m -G wheel,http,libvirt,autologin,systemd-journal,kvm,usershares -s /bin/bash lexx
 
 passwd lexx
 
