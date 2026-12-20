@@ -139,7 +139,7 @@ exit
 
 # sudo sed -i '/^#IgnorePkg/c\IgnorePkg = xdg-user-dirs xdg-user-dirs-gtk' /etc/pacman.conf
 # sudo pacman -S xfce4 xfce4-goodies xfce4-dev-tools xfce4-docklike-plugin xfce4-panel-profiles network-manager-applet
-# sudo pacman -S thunar-shares-plugin
+# sudo pacman -S thunar-shares-plugin thunar-archive-plugin thunar-media-tags-plugin thunar-vcs-plugin thunar-volman
 # mkdir -p /var/lib/samba/usershares
 # chown root:usershares /var/lib/samba/usershares
 # chmod 1770 /var/lib/samba/usershares
