@@ -98,6 +98,8 @@ exit
 # pacman -S iwd --noconfirm
 # systemctl enable iwd
 
+
+
 # AUR COMPILER ==============================================================================================
 # pacman -S devtools
 # yay -S aurutils
@@ -111,11 +113,65 @@ exit
 #     Server = file:///var/cache/pacman/custom
 # }
 # sudo pacman -Syu
-# xargs -a aur-list.txt aur sync -c --database=custom --root=/var/cache/pacman/custom
+#
+#### xargs -a aur-list.txt aur sync -c --database=custom --root=/var/cache/pacman/custom
+### xargs -a aur-list.txt aur sync -c --continue --no-view --database=custom --root=/var/cache/pacman/custom 2>&1 | tee build.log
+##
+## {
+##     #!/bin/bash
+##     > failed.txt
+##
+##     while IFS= read -r pkg; do
+##         # Пропускаем пустые строки и комментарии
+##         [[ -z "$pkg" || "$pkg" =~ ^# ]] && continue
+##
+##         echo "=== Сборка: $pkg ==="
+##         if ! aur sync -c --no-view --no-confirm --database=custom --root=/var/cache/pacman/custom "$pkg"; then
+##             echo "$pkg" >> failed.txt
+##             echo "!!! Ошибка при сборке $pkg (пропущен)"
+##         fi
+##     done < aur-list.txt
+## }
+#
+# {
+#     #!/bin/bash
+#     set -u
+#
+#     REPO_NAME="custom"
+#     REPO_DIR="/var/cache/pacman/custom"
+#     OLD_DIR="$(dirname "$REPO_DIR")/OLD"
+#     PKG_LIST="$HOME/aur-list.txt"
+#     FAILED_LOG="$HOME/aur-failed.txt"
+#
+#     mkdir -p "$OLD_DIR"
+#     > "$FAILED_LOG"
+#
+#     # 1. Сборка новых пакетов из списка
+#     while IFS= read -r pkg; do
+#         [[ -z "$pkg" || "$pkg" =~ ^# ]] && continue
+#         if ! aur sync -c --no-view --no-confirm --database="$REPO_NAME" --root="$REPO_DIR" "$pkg"; then
+#             echo "$pkg" >> "$FAILED_LOG"
+#         fi
+#     done < "$PKG_LIST"
+#
+#     # 2. Обновление уже собранных пакетов в локальном репозитории
+#     aur sync -u -c --continue --no-view --no-confirm --database="$REPO_NAME" --root="$REPO_DIR"
+#
+#     # 3. Оставляем только 1 актуальный пакет в custom, остальные перемещаем в ../OLD/
+#     paccache -mk1 -c "$REPO_DIR" -t "$OLD_DIR"
+#
+#     # 4. В самой папке OLD оставляем 7 последних версий для отката, всё что старше — удаляем
+#     paccache -rk7 -c "$OLD_DIR"
+#
+#     # 5. Пересобираем базу основного репозитория (в ней останутся только актуальные пакеты)
+#     rm -f "$REPO_DIR/$REPO_NAME".{db,files}*
+#     repo-add "$REPO_DIR/$REPO_NAME.db.tar.gz" "$REPO_DIR"/*.pkg.tar.*
+# }
 #
 # Обновление и пересборка списка пакетов
 # aur sync -u -c --database=custom
 # sudo pacman -Syu
+
 
 
 # sudo pacman -S go npm cargo python cmake clang
