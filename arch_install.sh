@@ -94,10 +94,28 @@ exit
 # pacman -S bluez bluez-utils bluez-tools  bluez-deprecated-tools --noconfirm
 # systemctl enable bluetooth
 
-# WIFI =====================================================================================================
+# WIFI ======================================================================================================
 # pacman -S iwd --noconfirm
 # systemctl enable iwd
 
+# AUR COMPILER ==============================================================================================
+# pacman -S devtools
+# yay -S aurutils
+# sudo install -d /var/cache/pacman/custom -o $USER
+# repo-add /var/cache/pacman/custom/custom.db.tar.gz
+# Добавить в pacman.conf
+# {
+#     ...
+#     [custom]
+#     SigLevel = Optional TrustAll
+#     Server = file:///var/cache/pacman/custom
+# }
+# sudo pacman -Syu
+# xargs -a aur-list.txt aur sync -c --database=custom --root=/var/cache/pacman/custom
+#
+# Обновление и пересборка списка пакетов
+# aur sync -u -c --database=custom
+# sudo pacman -Syu
 
 
 # sudo pacman -S go npm cargo python cmake clang
