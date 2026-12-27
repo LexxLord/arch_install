@@ -38,7 +38,7 @@ sed -i '/^#*\[multilib\]/,/^#*Include/ s/^#//' /etc/pacman.conf
 pacman -Syu
 
 # mkdir -pm777 /GIT /DIST_NET /REPOS /DISK_MNT/{A..Z}
-install -dm777 /GIT /DIST_NET /REPOS /DISK_MNT/{A..Z}
+install -dm777 /GIT /DIST_NET /REPOS /DISK_MNT/{A..Z} /LOCAL_REPO/{REP/{NEW,OLD},AUR/{NEW,OLD},LOG}
 
 hostnamectl set-hostname "SENTINEL"
 
@@ -162,7 +162,7 @@ exit
 
 # echo -e "[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist" >> /etc/pacman.conf
 
-# pacman -S yay
+# pacman -S yay paru
 
 # yay -S xfce4-sensors-plugin-nvidia xfce4-dockbarx-plugin xfce4-dxreminders-plugin
 
